@@ -1,19 +1,16 @@
 package com.joysistvi.s06.discussion;
 
-
 import java.util.Scanner;
 
 public class SwitchStatement {
 
     public static void main(String[] args) {
 
-        //Scanner -> User Input
+        // Scanner -> User Input
 
-        Scanner scanner = new Scanner(System.in); // Instantiate an object
-        System.out.print("Enter Day");
-        scanner.nextInt();
-
-        int day = 0;
+        Scanner scanner = new Scanner(System.in); // Instantiate an object of Scanner
+        System.out.print("Enter day: ");
+        int day = scanner.nextInt();
 
         String result = "";
 
@@ -39,9 +36,15 @@ public class SwitchStatement {
             case 7:
                 result = "Saturday";
                 break;
-            case 8:
-                result = "Invalid Input";
-
+            default:
+                result = "Invalid day";
+                break;
         }
+
+        System.out.println("Day number : " + day);
+        System.out.println("Day name   : " + result);
     }
 }
+
+// Pwede: byte, short, int, long, enum, String
+// Bawal: float, double, boolean expression
