@@ -5,49 +5,44 @@ import java.util.Scanner;
 public class LoginProgram {
 
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        String registeredEmail = "jronquillo@joysistvi.edu.ph";
+        String registeredPassword = "jarethpogi123";
 
-        Scanner input = new Scanner(System.in);
+        System.out.println("=== LOGIN ===");
 
-        String registeredEmail = "ej@gmail.com";
-        String registeredPassword = "Ilyjava";
+        boolean isLoggedIn = false;
+        int maxAttemtps = 3;
 
-        for (int attempts = 1; attempts <= 3; attempts++) {
+        // The loop runs at most 3 times
+        for (int attempt = 1; attempt <= maxAttemtps; attempt++){
+            System.out.print("Enter email: ");
+            String email = scanner.nextLine();
+            System.out.print("Enter password: ");
+            String password = scanner.nextLine();
 
-            System.out.println("\n===== STUDENT LOGIN SYSTEM =====");
-
-            System.out.print("Enter Email: ");
-            String email = input.nextLine();
-
-            System.out.print("Enter Password: ");
-            String password = input.nextLine();
-
-            if (email.equals(registeredEmail) &&
-                    password.equals(registeredPassword)) {
-
-                System.out.println("\n============================");
-                System.out.println("   LOGIN SUCCESSFUL!");
-                System.out.println("   WELCOME, STUDENT!");
-                System.out.println("============================");
-
-                input.close();
-                return;
-
+            if (email.equals(registeredEmail) && password.equals(registeredPassword)) {
+                System.out.println("Login successful. Welcome to CodeGo");
+                isLoggedIn = true;
+                break; // stop the loop, no more attempts needed
             } else {
+                System.out.println("Invalid email or password.");
 
-                System.out.println("\nINVALID EMAIL OR PASSWORD!");
-                System.out.println("Attempts: " + attempts + "/3");
+                // show the attempts left only if there are any
+                int remaining = maxAttemtps - attempt;
 
-                if (attempts == 3) {
-                    System.out.println("\n============================");
-                    System.out.println("     ACCOUNT LOCKED!");
-                    System.out.println("  You reached the maximum Attemps!");
-                    System.out.println("============================");
-                } else {
-                    System.out.println("Please try again.");
+                if (remaining <= 2) {
+                    System.out.println("\nAttempts left: " + remaining);
                 }
             }
         }
 
-        input.close();
+        // If the flag is still false, all 3 attempts failed
+        if (!isLoggedIn) {
+            System.out.println("Too many failed attempts. Account locked.");
+        }
+
+        scanner.close();
+
     }
 }
